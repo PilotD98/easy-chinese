@@ -1,18 +1,18 @@
 /* Settings: language, appearance, script support, study plan, app, profiles, data, help.
    Every change saves immediately to the device. */
 import { h, icon, zh, formatBytes, formatDate } from '../ui/dom.js';
-import { settings, OPTIONS } from '../store/settings.js';
-import { speak, rankedVoices, otherVoices, currentVoice, initAudio } from '../ui/audio.js';
-import { db } from '../store/db.js';
-import { downloadExport, readBackupFile, validateImport, applyImport, clearAllData } from '../store/backup.js';
-import { toast } from '../ui/toast.js';
-import { openSheet, confirm } from '../ui/dialog.js';
-import { showShortcuts } from '../ui/shortcuts.js';
+import { settings, options } from '../../core/store/settings.js';
+import { speak, rankedVoices, otherVoices, currentVoice, initAudio } from '../../core/ui/audio.js';
+import { db } from '../../core/store/db.js';
+import { downloadExport, readBackupFile, validateImport, applyImport, clearAllData } from '../../core/store/backup.js';
+import { toast } from '../../core/ui/toast.js';
+import { openSheet, confirm } from '../../core/ui/dialog.js';
+import { showShortcuts } from '../../core/ui/shortcuts.js';
 import { offlineStatus, downloadAllContent } from '../content/loader.js';
-import { listProfiles, activeProfileId, createProfile, renameProfile, switchProfile, deleteProfile } from '../store/profiles.js';
-import { APP_VERSION, canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailable, supports, osName, voiceId, chineseRegion } from '../util/platform.js';
+import { listProfiles, activeProfileId, createProfile, renameProfile, switchProfile, deleteProfile } from '../../core/store/profiles.js';
+import { appVersion, canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailable, supports, osName, voiceId, voiceRegion } from '../../core/util/platform.js';
 import { resetKnown, knownIds } from '../engine/known.js';
-import { setLanguage, t } from '../i18n/index.js';
+import { setLanguage, t } from '../../core/i18n.js';
 
 export const title = 'nav_settings';
 
@@ -74,7 +74,7 @@ function segField(labelText, key, hint, { raw = false } = {}) {
   const name = `seg-${key}`;
   const current = String(settings.get(key));
   const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': labelText },
-    OPTIONS[key].map(([value, text]) => h('label', null,
+    options()[key].map(([value, text]) => h('label', null,
       h('input', { type: 'radio', name, value, checked: value === current ? true : null, onChange: () => change(key, value) }),
       h('span', null, label(text, raw))
     ))
@@ -86,7 +86,7 @@ function selectField(labelText, key, hint) {
   const id = `sel-${key}`;
   const current = String(settings.get(key));
   const sel = h('select', { class: 'select', id, onChange: (e) => change(key, e.target.value) },
-    OPTIONS[key].map(([value, text]) => h('option', { value, selected: value === current ? true : null }, t(text))));
+    options()[key].map(([value, text]) => h('option', { value, selected: value === current ? true : null }, t(text))));
   return h('div', { class: 'field' }, h('label', { for: id }, labelText), sel, hint ? h('span', { class: 'hint' }, hint) : null);
 }
 
@@ -159,15 +159,15 @@ function voiceField() {
     const curId = saved && cur ? voiceId(cur) : '';
     const opt = (v) => h('option', { value: voiceId(v), selected: voiceId(v) === curId ? true : null }, label(v));
     const groups = [
-      ['voice_group_cn', zhVoices.filter((v) => chineseRegion(v) === 0)],
-      ['voice_group_tw', zhVoices.filter((v) => chineseRegion(v) === 1 || chineseRegion(v) === 2)],
-      ['voice_group_yue', zhVoices.filter((v) => chineseRegion(v) === 3)],
+      ['voice_group_cn', zhVoices.filter((v) => voiceRegion(v) === 0)],
+      ['voice_group_tw', zhVoices.filter((v) => voiceRegion(v) === 1 || voiceRegion(v) === 2)],
+      ['voice_group_yue', zhVoices.filter((v) => voiceRegion(v) === 3)],
       ['voice_group_other', others]
     ].filter(([, list]) => list.length);
     sel.replaceChildren(
       h('option', { value: '', selected: curId ? null : true }, zhVoices.length ? t('voice_auto_named', { name: zhVoices[0].name }) : t('voice_auto')),
       ...groups.map(([key, list]) => h('optgroup', { label: t(key) }, list.map(opt))));
-    const n = zhVoices.filter((v) => chineseRegion(v) !== 3).length;
+    const n = zhVoices.filter((v) => voiceRegion(v) !== 3).length;
     const parts = [n ? t('n_voices_installed', { n, s: n === 1 ? '' : 's' }) : (isIOS() ? t('ios_voice_default') : t('no_zh_voice_installed')), better];
     if (isIOS()) parts.push(t('voice_silent_switch'));
     hint.textContent = parts.join(' ');
@@ -197,7 +197,7 @@ function appCard() {
     installRow,
     h('hr'),
     h('div', { class: 'small muted' },
-      h('div', null, t('version_x', { v: APP_VERSION })),
+      h('div', null, t('version_x', { v: appVersion() })),
       h('div', null, sup.serviceWorker ? t('offline_available') : t('offline_unavailable'))
     )
   );

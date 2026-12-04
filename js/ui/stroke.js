@@ -6,7 +6,7 @@
    character sits underneath. Reduced motion shows the finished character
    with stroke numbers. */
 import { h } from './dom.js';
-import { t } from '../i18n/index.js';
+import { t } from '../../core/i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const BOX = 1024;

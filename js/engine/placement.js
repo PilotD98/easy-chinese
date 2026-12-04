@@ -3,7 +3,7 @@
    pinyin groups / the exam / HSK units as passed and seeds the review queue
    with those items as already known (the same mechanism as "I already know
    this"), so they are reviewed lightly rather than taught from scratch. */
-import { db } from '../store/db.js';
+import { db } from '../../core/store/db.js';
 import { loadPinyin, markGroupPassed, markExamPassed, markOrientationDone, unlockLevel } from '../content/pinyin-stage.js';
 import { loadHsk, markUnitPassed, unitItems } from '../content/hsk.js';
 import { markKnown } from './known.js';

@@ -1,8 +1,8 @@
 /* About & credits. Every open-licensed source used by the app is listed here
    and in README.md, with its license. */
 import { h, zh } from '../ui/dom.js';
-import { APP_VERSION } from '../util/platform.js';
-import { t } from '../i18n/index.js';
+import { appVersion } from '../../core/util/platform.js';
+import { t } from '../../core/i18n.js';
 
 export const title = 'about';
 
@@ -16,7 +16,7 @@ const SOURCES = [
 
 export async function render(el) {
   el.append(
-    h('header', { class: 'page-head' }, h('h1', null, t('about_app')), h('p', { class: 'lede' }, zh('简单中文'), ' — ', t('about_tagline'), ' ', t('version_x', { v: APP_VERSION }))),
+    h('header', { class: 'page-head' }, h('h1', null, t('about_app')), h('p', { class: 'lede' }, zh('简单中文'), ' — ', t('about_tagline'), ' ', t('version_x', { v: appVersion() }))),
     h('section', { class: 'card' },
       h('h2', null, t('what_it_is')),
       h('p', null, t('about_what_1')),

@@ -1,8 +1,8 @@
 /* Real-world Chinese: short guides with audio. Routes: #/guides, #/guides/<id> */
 import { h, append, icon, zh } from '../ui/dom.js';
 import { loadLevel } from '../content/loader.js';
-import { speak, canSpeak, initAudio } from '../ui/audio.js';
-import { t, tr } from '../i18n/index.js';
+import { speak, canSpeak, initAudio } from '../../core/ui/audio.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'realworld';
 
@@ -12,7 +12,7 @@ export async function render(el, ctx) {
   await initAudio();
   const id = ctx.segs[1];
   const guide = id ? data.guides.find((g) => g.id === id) : null;
-  if (id && !guide) { const nf = await import('./notfound.js'); return nf.render(el, ctx); }
+  if (id && !guide) { const nf = await import('../../core/views/notfound.js'); return nf.render(el, ctx); }
   return guide ? renderGuide(el, data, guide) : renderIndex(el, data);
 }
 

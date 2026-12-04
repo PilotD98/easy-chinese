@@ -1,13 +1,14 @@
 /* Speak: hub with capability check and the practice modes.
    Routes: #/speak, #/speak/<setId> (session) */
 import { h, append, icon, zh } from '../ui/dom.js';
-import { supports, chineseVoices, osName, isIOS } from '../util/platform.js';
-import { settings } from '../store/settings.js';
-import { speak, initAudio, canSpeak } from '../ui/audio.js';
+import { supports, targetVoices, osName, isIOS } from '../../core/util/platform.js';
+import { settings } from '../../core/store/settings.js';
+import { speak, initAudio, canSpeak } from '../../core/ui/audio.js';
 import { speakingMenu, MODE_KEYS, MODE_ICONS, levelLabel } from '../content/speaking.js';
-import { recognitionSupported } from '../ui/recognizer.js';
-import { recordingSupported } from '../ui/recorder.js';
-import { t, tr } from '../i18n/index.js';
+import { pronCard } from '../../core/views/pron-card.js';
+import { recognitionSupported } from '../../core/ui/recognizer.js';
+import { recordingSupported } from '../../core/ui/recorder.js';
+import { t, tr, has } from '../../core/i18n.js';
 
 export const title = 'nav_speak';
 
@@ -16,7 +17,7 @@ export async function render(el, ctx) {
 
   const sup = supports();
   await initAudio();
-  const voices = chineseVoices();
+  const voices = targetVoices();
   const sr = recognitionSupported();
   const recOk = recordingSupported();
   const allGood = (voices.length > 0 || canSpeak()) && sr && recOk;
@@ -26,6 +27,8 @@ export async function render(el, ctx) {
     h('header', { class: 'page-head' }, h('h1', null, t('nav_speak')), h('p', { class: 'lede' }, t('speak_lede'))),
     !voices.length ? h('div', { class: 'notice notice-warn' }, icon('info'), h('p', null, t('no_zh_voice'))) : null,
     !sr ? h('div', { class: 'notice' }, icon('info'), h('p', null, t('no_sr'))) : null,
+
+    pronCard(),
 
     MODE_KEYS.map((mode) => {
       const sets = menu[mode] || [];
@@ -71,5 +74,5 @@ export function voiceGuide() {
     h('p', { class: 'muted' }, t('voice_privacy_note')),
     order.map((k, i) => h('details', { open: i === 0 ? true : null },
       h('summary', { style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', fontWeight: 500 } }, t(`os_${k}`)),
-      h('ol', null, [1, 2, 3].map((n) => t(`voice_steps_${k}_${n}`)).filter((s) => !/^voice_steps_/.test(s)).map((s) => h('li', null, s))))));
+      h('ol', null, [1, 2, 3].filter((n) => has(`voice_steps_${k}_${n}`)).map((n) => h('li', null, t(`voice_steps_${k}_${n}`)))))));
 }

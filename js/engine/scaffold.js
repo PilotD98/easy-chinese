@@ -3,8 +3,8 @@
      4  characters only, tap reveals      (four correct answers in a row)
    Levels move up after consistent correct answers and back down after misses.
    Settings can force pinyin always or never. */
-import { settings } from '../store/settings.js';
-import { Rating } from './fsrs.js';
+import { settings } from '../../core/store/settings.js';
+import { Rating } from '../../core/engine/fsrs.js';
 
 export const PROMOTE_STREAK = 4;   // correct in a row to hide the pinyin
 export const DEMOTE_LAPSES = 2;    // misses at level 4 before pinyin returns

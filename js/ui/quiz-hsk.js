@@ -1,7 +1,7 @@
 /* Question generators for HSK-level content: characters, vocabulary, grammar. */
 import { shuffle, pick, qDraw } from './quiz.js';
-import { canSpeak } from './audio.js';
-import { t, tr, meaningOf, meaningsOf } from '../i18n/index.js';
+import { canSpeak } from '../../core/ui/audio.js';
+import { t, tr, meaningOf, meaningsOf } from '../../core/i18n.js';
 
 /* ---------- characters ---------- */
 export function qCharMeaning(k, pool) {

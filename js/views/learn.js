@@ -9,7 +9,7 @@ import { getManifest } from '../content/loader.js';
 import { isUnlocked, orientationDone, pinyinStatus } from '../content/pinyin-stage.js';
 import { hskStatus } from '../content/hsk.js';
 import { HSK_ORDER } from '../content/ids.js';
-import { t, tr } from '../i18n/index.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'nav_learn';
 

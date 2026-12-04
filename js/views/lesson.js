@@ -2,15 +2,15 @@
    sample audio, mnemonic) → words → quiz → result. Route: #/lesson/<groupId> */
 import { h, append, icon, zh } from '../ui/dom.js';
 import { loadPinyin, markGroupPassed } from '../content/pinyin-stage.js';
-import { speak, canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
+import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
 import { zhRuby } from '../ui/zhtext.js';
 import { toneDiagram } from '../ui/tone.js';
 import { pinyinQuiz, runQuiz } from '../ui/quiz.js';
-import { learnItems } from '../engine/scheduler.js';
-import { days } from '../store/days.js';
-import { settings } from '../store/settings.js';
-import { toast } from '../ui/toast.js';
-import { t, tr, meaningOf } from '../i18n/index.js';
+import { learnItems } from '../../core/engine/scheduler.js';
+import { days } from '../../core/store/days.js';
+import { settings } from '../../core/store/settings.js';
+import { toast } from '../../core/ui/toast.js';
+import { t, tr, meaningOf } from '../../core/i18n.js';
 
 export const title = 'lesson';
 

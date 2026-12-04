@@ -1,0 +1,38 @@
+/* Easy Chinese theme: the CJK font stacks and accent colours that core/css
+   leaves to the app. Loaded right after core/css/tokens.css. */
+:root {
+  --font-cjk-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-cjk-serif: "Noto Serif SC", "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  --font-zh: var(--font-cjk);       /* names used by this app's own stylesheets */
+  --zh-scale: var(--cjk-scale);
+
+  --accent: #b8432a;
+  --accent-strong: #96321d;
+  --accent-soft: #fbe6e0;
+  --on-accent: #ffffff;
+  --focus: #b8432a;
+}
+:root[data-theme="dark"] {
+  --accent: #ff9a82;
+  --accent-strong: #ffb3a0;
+  --accent-soft: #4a2420;
+  --on-accent: #2a100c;
+  --focus: #ffb3a0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --accent: #ff9a82;
+    --accent-strong: #ffb3a0;
+    --accent-soft: #4a2420;
+    --on-accent: #2a100c;
+    --focus: #ffb3a0;
+  }
+}
+
+/* Chinese text marked only by its lang attribute (core styles the .zh class). */
+[lang="zh-Hans"], [lang="zh-Hant"] {
+  font-family: var(--font-cjk);
+  font-size: calc(1em * var(--cjk-scale));
+  line-height: 1.7;
+  font-feature-settings: "palt" 0;
+}

@@ -5,11 +5,11 @@ import { loadHsk } from '../content/hsk.js';
 import { qListenPinyin, qPinyinTyped, runQuiz, shuffle } from '../ui/quiz.js';
 import { qCharMeaning, qVocabMeaning, qGrammar } from '../ui/quiz-hsk.js';
 import { applyPlacement, placementDone } from '../engine/placement.js';
-import { progress } from '../store/progress.js';
-import { initAudio, canSpeak } from '../ui/audio.js';
-import { toast } from '../ui/toast.js';
+import { progress } from '../../core/store/progress.js';
+import { initAudio, canSpeak } from '../../core/ui/audio.js';
+import { toast } from '../../core/ui/toast.js';
 import { HSK_ORDER } from '../content/ids.js';
-import { t, fmtDate } from '../i18n/index.js';
+import { t, fmtDate } from '../../core/i18n.js';
 
 export const title = 'placement';
 

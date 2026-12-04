@@ -2,8 +2,8 @@
    previous group's quiz, then the stage exam. */
 import { h, append, icon } from '../ui/dom.js';
 import { pinyinStatus, orientationDone } from '../content/pinyin-stage.js';
-import { progress } from '../store/progress.js';
-import { t, tr } from '../i18n/index.js';
+import { progress } from '../../core/store/progress.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'stage_pinyin_short';
 

@@ -7,9 +7,9 @@
 import { h } from './dom.js';
 import { syllables } from '../engine/pinyin.js';
 import { effectiveLevel, levelOf } from '../engine/scaffold.js';
-import { settings } from '../store/settings.js';
+import { settings } from '../../core/store/settings.js';
 import { tokenize } from '../content/hsk.js';
-import { t } from '../i18n/index.js';
+import { t } from '../../core/i18n.js';
 
 const HAN = /\p{Script=Han}/u;
 

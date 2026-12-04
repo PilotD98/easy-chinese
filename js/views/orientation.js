@@ -2,8 +2,8 @@
 import { h, append, icon, zh } from '../ui/dom.js';
 import { loadLevel } from '../content/loader.js';
 import { markOrientationDone, orientationDone } from '../content/pinyin-stage.js';
-import { speak, canSpeak, initAudio } from '../ui/audio.js';
-import { t, tr } from '../i18n/index.js';
+import { speak, canSpeak, initAudio } from '../../core/ui/audio.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'orientation_title';
 

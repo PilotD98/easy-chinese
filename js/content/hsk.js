@@ -3,8 +3,8 @@
    dictionary used to turn the recogniser's characters into pinyin. */
 import { loadLevel } from './loader.js';
 import { loadStrokes } from '../ui/stroke.js';
-import { progress } from '../store/progress.js';
-import { db } from '../store/db.js';
+import { progress } from '../../core/store/progress.js';
+import { db } from '../../core/store/db.js';
 import { isUnlocked, unlockLevel } from './pinyin-stage.js';
 import { HSK_ORDER, nextHsk } from './ids.js';
 import { readingDict } from '../engine/reading.js';

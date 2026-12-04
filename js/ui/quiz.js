@@ -7,11 +7,11 @@
      options: [..], optionsZh?: bool, optionsPinyin?: [..parallel pinyin..],
      answer, accepted: [..], why: 'short explanation shown on mistakes' } */
 import { h, icon, zh } from './dom.js';
-import { speak, canSpeak } from './audio.js';
+import { speak, canSpeak } from '../../core/ui/audio.js';
 import { livePinyin, judge, numberedToMarked, syllables, markedToNumbered } from '../engine/pinyin.js';
 import { tracePad } from './tracepad.js';
 import { markupText } from './zhtext.js';
-import { t, meaningOf, tr } from '../i18n/index.js';
+import { t, meaningOf, tr } from '../../core/i18n.js';
 
 export const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const pick = (arr, n, exclude) => shuffle([...new Set(arr.filter((x) => x !== exclude && x != null))]).slice(0, n);

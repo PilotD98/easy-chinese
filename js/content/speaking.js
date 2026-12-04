@@ -1,7 +1,7 @@
 /* Speaking content: loads data/speaking.json and data/situations.json and indexes their sets. */
 import { loadLevel } from './loader.js';
 import { isUnlocked } from './pinyin-stage.js';
-import { t } from '../i18n/index.js';
+import { t } from '../../core/i18n.js';
 
 let cache = null;
 

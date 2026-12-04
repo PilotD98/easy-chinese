@@ -53,3 +53,20 @@ character.
 - No API keys, tokens or credentials anywhere; no analytics; nothing that
   talks to a server. The deploy workflow scans for anything that looks like a
   secret and fails.
+
+## Code changes
+
+The app is plain ES modules with no build step and no dependencies.
+
+- `core/` is shared with Easy Nihongo and must stay byte-identical in both
+  repositories. Change core once, run sync, commit both:
+  `node scripts/check-core.mjs --write`, then
+  `node scripts/sync-core.mjs ../easy-nihongo`, then run `npm test` in both
+  repos and commit both. Never edit `core/` in only one repo.
+- Everything Chinese-specific (pinyin, syllables, tones, content loaders,
+  views) lives in `js/`; `js/lang/pack.js` is the only thing core knows about
+  this app. Do not change the storage names in the pack: installed apps keep
+  their data under them (`test/pack.test.mjs` guards this).
+- Before a pull request: `npm test`, `npm run validate`, `npm run check-core`.
+  If you add or remove a file under `js/` or `css/`, update the `shell` list
+  in `sw.js` (the check tells you) and bump its `VERSION`.

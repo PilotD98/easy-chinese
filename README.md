@@ -65,6 +65,16 @@ analytics; all progress stays on the device.
   pronunciation tips (retroflex vs dental, aspiration, n/ng, ü, the buzzing i).
   Settings → Study plan picks the Mandarin voice and explains how to install a
   more natural one on each OS.
+- **Pronunciation coach** (in every speaking line and under Speak →
+  Pronunciation practice): records you, plays your recording back after the
+  model voice, and draws the pitch of each syllable over the target tone
+  shape. The target uses the tones as spoken (third-tone sandhi, 不 and 一
+  changes). Where the browser has speech recognition the syllables are checked
+  too; where it does not (apps installed to the iPhone home screen), tones are
+  judged from the recording alone and the card says so. Everything runs on the
+  device. When the recording is too quiet, noisy or run together to measure,
+  it says "couldn't hear clearly" and shows no score. Results are tallied per
+  sound (tone, initial, final) so the weak ones come back first.
 - **Real-world Chinese**: guides with audio (everyday phrases by moment of the
   day, how people really talk, what staff say to you, signs and menus as sign
   cards with a hide-meanings test, numbers and money, survival phrases,
@@ -88,7 +98,34 @@ No build step. Serve the folder with any static server, for example:
 
 ```bash
 node scripts/serve.mjs        # http://localhost:5173
+npm test                      # node tests: core engine + pinyin, tones, sandhi
+npm run check-core            # shared engine manifest + service worker precache list
 ```
+
+## Shared engine (`core/`)
+
+This app and its sibling [Easy Nihongo](https://github.com/PilotD98/easy-nihongo) run on
+one engine. Everything that is the same in both lives in `core/` (scheduling,
+storage, backup, profiles, friend streaks, router, generic UI, text-to-speech,
+pitch tracking, the pronunciation coach, shared styles, service worker logic).
+Each app adds a language pack in `js/lang/pack.js` and its own language modules
+and views in `js/`. See `core/README.md` for the interface.
+
+`core/` must be byte-identical in the two repositories. To change it:
+
+```bash
+# 1. edit core/ in ONE repo, then
+node scripts/check-core.mjs --write        # regenerate core/MANIFEST.json and core/sw-files.js
+node scripts/sync-core.mjs ../easy-nihongo   # copy core/ to the sibling checkout
+# 2. in BOTH repos
+npm test && npm run validate && npm run check-core
+# 3. bump VERSION in each sw.js, commit both repos
+```
+
+`npm run check-core` verifies the hash manifest and that `sw.js` precaches
+every file under `js/` and `css/`. The deploy workflow runs it, and it never
+needs the sibling repository. Both repos must report the same core hash.
+
 
 ## Content pipeline
 

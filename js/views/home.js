@@ -10,6 +10,7 @@ import { canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailabl
 import { toast } from '../ui/toast.js';
 import { progress } from '../store/progress.js';
 import { placementDone } from '../engine/placement.js';
+import { friendsHomeCard } from './friends-home.js';
 import { t, tr, locale } from '../i18n/index.js';
 
 export const title = 'nav_today';
@@ -48,6 +49,8 @@ export async function render(el) {
       h('p', { class: 'small muted', style: { marginTop: '12px', marginBottom: 0 } },
         plan.eased ? t('goal_eased', { acc: Math.round(plan.accuracy * 100), n: plan.newAllowance }) : t('goal_normal', { n: plan.newAllowance })),
       plan.capped ? h('p', { class: 'small muted', style: { marginTop: '8px', marginBottom: 0 } }, t('capped_note', { n: plan.capped })) : null),
+
+    friendsHomeCard(),
 
     itemCount === 0 && !placed && !settings.get('onboarded') ? h('section', { class: 'card card-accent', 'aria-labelledby': 'place-h' },
       h('h2', { id: 'place-h' }, t('already_know_some')),

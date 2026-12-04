@@ -26,6 +26,13 @@ async function boot() {
   document.addEventListener('keydown', onGlobalKey);
 
   registerServiceWorker();
+
+  // Friend streaks: reveal the nav entry and catch up any days studied offline.
+  import('./store/friends.js').then((m) => {
+    if (!m.friendsAvailable()) return;
+    document.querySelectorAll('[data-friends-nav]').forEach((a) => { a.hidden = false; });
+    return m.syncDays();
+  }).catch(() => {});
 }
 
 /** Translate the static shell (nav labels, buttons) outside the view. */

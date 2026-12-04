@@ -8,9 +8,10 @@
      with stroke data) are stored when first opened or all at once from Settings.
    - Fonts (Google Fonts): stale-while-revalidate. Offline before first use, the
      CSS falls back to system Chinese fonts.
-   Nothing here talks to any other origin. */
+   Friend streaks (optional) call the Friend Streak service directly; the
+   worker never caches those requests. */
 
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const SHELL_CACHE = `ec-shell-${VERSION}`;
 const DATA_CACHE = 'ec-data';
 const FONT_CACHE = 'ec-fonts';
@@ -105,6 +106,11 @@ const SHELL = [
   './js/views/placement.js',
   './js/views/mock.js',
   './js/views/guides.js',
+  './js/views/friends.js',
+  './js/views/friends-strings.js',
+  './js/views/friends-home.js',
+  './js/store/friends.js',
+  './js/friends-config.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',

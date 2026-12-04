@@ -3,13 +3,14 @@
    or record and compare → next. Keyboard: Space = play, Enter = continue. */
 import { h, append, icon, zh } from '../ui/dom.js';
 import { loadSpeaking, stepsFor } from '../content/speaking.js';
-import { loadAllHsk } from '../content/hsk.js';
-import { loadPinyin } from '../content/pinyin-stage.js';
 import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
 import { createRecognizer, recognitionSupported } from '../../core/ui/recognizer.js';
-import { startRecording, recordingSupported, micErrorMessage } from '../../core/ui/recorder.js';
+import { captureSupport } from '../../core/speech/capture.js';
+import { pronCoach } from '../../core/views/pron-coach.js';
+import { recordAttempt } from '../../core/store/pron.js';
+import { targetFor, buildDict, soundsOf } from '../lang/pron.js';
 import { compare, bestOf } from '../engine/syllables.js';
-import { readingDict, toPinyin } from '../engine/reading.js';
+import { toPinyin } from '../engine/reading.js';
 import { toMarked } from '../engine/pinyin.js';
 import { toneDiagram } from '../ui/tone.js';
 import { zhRuby } from '../ui/zhtext.js';
@@ -31,22 +32,12 @@ export async function render(el, ctx) {
   const logTime = async () => { if (logged) return; logged = true; await days.log({ seconds: Math.round((Date.now() - startedAt) / 1000) }); };
 
   const sr = recognitionSupported();
-  const recOk = recordingSupported();
+  const recOk = captureSupport().mic;
   const scores = [];
   // Reading dictionary: every loaded level's words and characters, plus this set's own lines (and their alt spellings).
-  const hsk = await loadAllHsk();
-  const py = await loadPinyin().catch(() => null);
-  const words = [], chars = [];
-  for (const lv of Object.values(hsk)) { words.push(...lv.vocab); chars.push(...lv.chars); }
-  if (py) words.push(...py.allWords);
-  for (const s of steps) {
-    for (const [text, pinyin] of [[s.zh, s.pinyin], [s.q, s.qPinyin]]) if (text && pinyin) { words.push({ zh: text.replace(/\[[^\]]+\]/g, ''), pinyin: pinyin.replace(/\[[^\]]+\]/g, '') }); }
-    for (const alt of s.alt || []) if (s.pinyin) words.push({ zh: alt, pinyin: s.pinyin.replace(/\[[^\]]+\]/g, '') });
-  }
-  const dict = readingDict(words.filter((w) => w.zh && !/[\s\p{P}]/u.test(w.zh)), chars);
-  // whole lines first so punctuation-free matches win, then fall back to character level
+  const dict = await buildDict(steps);
   let idx = set.tips?.length ? -1 : 0;
-  let recognizer = null, recording = null;
+  let recognizer = null, coach = null;
 
   const bar = h('div', { class: 'bar' }, h('span', { style: { width: '0%' } }));
   const counter = h('span', { class: 'small muted' });
@@ -60,10 +51,10 @@ export async function render(el, ctx) {
     stage
   ]);
 
-  function cleanup() { stopSpeaking(); recognizer?.abort(); recording?.stop?.(); logTime(); }
+  function cleanup() { stopSpeaking(); recognizer?.abort(); coach?.stop(); coach = null; logTime(); }
 
   const show = () => {
-    stopSpeaking(); recognizer?.abort(); recognizer = null;
+    stopSpeaking(); recognizer?.abort(); recognizer = null; coach?.stop(); coach = null;
     if (idx >= steps.length) { summary(); return; }
     if (idx < 0) { counter.textContent = t('before_you_start'); stage.replaceChildren(tipsCard()); window.scrollTo(0, 0); return; }
     const step = steps[idx];
@@ -125,36 +116,18 @@ export async function render(el, ctx) {
       if (isShadow) speak(target, { rate: 0.7, interrupt: true });
     });
 
-    const recBtn = h('button', { class: 'btn btn-lg', type: 'button', disabled: !recOk }, icon('install'), t('record'));
-    const playback = h('div', { class: 'speak-playback' });
-    recBtn.addEventListener('click', async () => {
-      if (recording) {
-        const r = await recording.stop(); recording = null;
-        recBtn.lastChild.textContent = t('record'); recBtn.classList.remove('is-listening');
-        const audio = h('audio', { controls: true, src: r.url, style: { width: '100%' } });
-        playback.replaceChildren(
-          h('div', { class: 'small muted' }, t('your_recording', { s: (r.duration / 1000).toFixed(1) })),
-          audio,
-          h('div', { class: 'btn-row' }, h('button', { class: 'btn', type: 'button', onClick: () => { audio.play(); } }, t('play_mine')), h('button', { class: 'btn', type: 'button', onClick: () => speak(target) }, icon('speak'), t('play_native')),
-            !sr ? selfRate() : null));
-        return;
-      }
-      try {
-        recording = await startRecording();
-        recBtn.lastChild.textContent = t('stop'); recBtn.classList.add('is-listening');
-        status.textContent = t('recording_tap_stop');
-      } catch (err) { status.textContent = micErrorMessage(err); }
+    /* Record and check: the shared pronunciation coach records the line, plays it back next to
+       the model voice, draws the tones over their target shapes and, when nothing could be
+       measured, falls back to self-rating (the old record-and-compare path). */
+    coach = pronCoach(targetFor(step, { dict }), {
+      onScore: (r) => { scores.push({ id: step.id, score: r.score, self: r.self }); foot.replaceChildren(nextBtn()); }
     });
-
-    function selfRate() {
-      return h('div', { class: 'row' }, h('span', { class: 'small muted' }, t('how_close')),
-        [[t('way_off'), 40], [t('close_lc'), 75], [t('spot_on'), 100]].map(([l, v]) => h('button', { class: 'btn', type: 'button', onClick: () => { scores.push({ id: step.id, score: v, self: true }); foot.replaceChildren(nextBtn()); } }, l)));
-    }
 
     function showResult(res) {
       live.textContent = '';
       status.textContent = '';
       scores.push({ id: step.id, score: res.score });
+      recordAttempt({ itemId: step.id, score: res.score, sounds: soundsOf(res.ops) });
       const chips = h('div', { class: 'mora-row', 'aria-label': t('syllable_result') });
       for (const o of res.ops) {
         if (o.type === 'match') chips.append(h('span', { class: 'mora is-ok' }, o.t.text));
@@ -191,12 +164,14 @@ export async function render(el, ctx) {
         phraseBlock(step),
         h('div', { class: 'btn-row' }, playButtons(target))]);
     }
-    card.append(
+    append(card, [
       h('hr'),
-      h('div', { class: 'btn-row' }, sr ? listenBtn : null, recBtn),
-      status, live, resultBox, playback,
+      sr ? h('div', { class: 'btn-row' }, listenBtn) : null,
+      status, live, resultBox,
+      recOk ? h('div', { class: 'pron-block' }, h('div', { class: 'small muted' }, t('pron_coach_heading')), coach.el) : null,
       foot
-    );
+    
+    ]);
     if (!sr && !recOk) foot.replaceChildren(h('p', { class: 'small muted' }, t('no_sr_no_rec')), nextBtn());
     else if (!sr) foot.replaceChildren(nextBtn(t('skip')));
     else foot.replaceChildren(h('button', { class: 'btn btn-block', type: 'button', onClick: () => { idx += 1; show(); } }, t('skip')));

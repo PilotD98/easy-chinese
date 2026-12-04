@@ -7,6 +7,7 @@
 import { definePack } from '../../core/pack.js';
 import { t } from '../../core/i18n.js';
 import { afterAnswer } from '../engine/scaffold.js';
+import * as pron from './pron.js';
 import en from './en.js';
 
 const SLOT = /\[[^\]]+\]/g;
@@ -122,5 +123,8 @@ export const pack = definePack({
   search: {
     available: async () => (await (await import('../content/loader.js')).availableLevels()).length > 0,
     run: async (query) => (await (await import('../content/loader.js')).searchContent(query)).map((r) => ({ ...r, text: r.zh }))
-  }
+  },
+
+  /* Pronunciation feedback: syllables from the recogniser, tones from the recording. */
+  pron
 });

@@ -3,13 +3,13 @@
 import { h, append, icon, levelName } from '../ui/dom.js';
 import { loadHsk, recordsFor, tokenize } from '../content/hsk.js';
 import { sentence, vocabWord, markupText } from '../ui/zhtext.js';
-import { speak, canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
-import { openSheet } from '../ui/dialog.js';
+import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
+import { openSheet } from '../../core/ui/dialog.js';
 import { runQuiz } from '../ui/quiz.js';
-import { learnItems } from '../engine/scheduler.js';
-import { days } from '../store/days.js';
-import { toast } from '../ui/toast.js';
-import { t, tr, meaningsOf } from '../i18n/index.js';
+import { learnItems } from '../../core/engine/scheduler.js';
+import { days } from '../../core/store/days.js';
+import { toast } from '../../core/ui/toast.js';
+import { t, tr, meaningsOf } from '../../core/i18n.js';
 
 export const title = 'nav_read';
 

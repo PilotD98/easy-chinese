@@ -3,7 +3,7 @@
      tone 1: 55 (high level)   tone 2: 35 (rising)
      tone 3: 214 (dip)         tone 4: 51 (falling)   neutral: short, mid */
 import { syllables } from '../engine/pinyin.js';
-import { t } from '../i18n/index.js';
+import { t } from '../../core/i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const SHAPES = { 1: [5, 5, 5], 2: [3, 4, 5], 3: [2, 1, 1.5, 4], 4: [5, 3, 1], 0: [3, 3] };

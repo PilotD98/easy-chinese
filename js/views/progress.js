@@ -3,14 +3,14 @@
    with one-tap practice, readiness estimate, mock exam history, study history
    and items learned over time. Every number comes from the device. */
 import { h, append, formatMinutes, levelName } from '../ui/dom.js';
-import { progress, STAGES } from '../store/progress.js';
-import { days } from '../store/days.js';
-import { db } from '../store/db.js';
+import { progress, STAGES } from '../../core/store/progress.js';
+import { days } from '../../core/store/days.js';
+import { db } from '../../core/store/db.js';
 import { getManifest } from '../content/loader.js';
 import { loadPinyin } from '../content/pinyin-stage.js';
 import { loadAllHsk } from '../content/hsk.js';
 import { parseId, HSK_ORDER } from '../content/ids.js';
-import { t, tr, meaningOf, locale } from '../i18n/index.js';
+import { t, tr, meaningOf, locale } from '../../core/i18n.js';
 
 export const title = 'nav_progress';
 

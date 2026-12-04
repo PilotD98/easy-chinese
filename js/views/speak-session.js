@@ -5,17 +5,17 @@ import { h, append, icon, zh } from '../ui/dom.js';
 import { loadSpeaking, stepsFor } from '../content/speaking.js';
 import { loadAllHsk } from '../content/hsk.js';
 import { loadPinyin } from '../content/pinyin-stage.js';
-import { speak, canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
-import { createRecognizer, recognitionSupported } from '../ui/recognizer.js';
-import { startRecording, recordingSupported, micErrorMessage } from '../ui/recorder.js';
+import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
+import { createRecognizer, recognitionSupported } from '../../core/ui/recognizer.js';
+import { startRecording, recordingSupported, micErrorMessage } from '../../core/ui/recorder.js';
 import { compare, bestOf } from '../engine/syllables.js';
 import { readingDict, toPinyin } from '../engine/reading.js';
 import { toMarked } from '../engine/pinyin.js';
 import { toneDiagram } from '../ui/tone.js';
 import { zhRuby } from '../ui/zhtext.js';
-import { settings } from '../store/settings.js';
-import { days } from '../store/days.js';
-import { t, tr } from '../i18n/index.js';
+import { settings } from '../../core/store/settings.js';
+import { days } from '../../core/store/days.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'nav_speak';
 

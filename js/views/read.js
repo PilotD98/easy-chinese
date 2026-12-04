@@ -3,7 +3,7 @@ import { h, append, icon, zh, levelName } from '../ui/dom.js';
 import { availableLevels } from '../content/loader.js';
 import { loadHsk, passedUnits } from '../content/hsk.js';
 import { isUnlocked } from '../content/pinyin-stage.js';
-import { t, tr } from '../i18n/index.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'nav_read';
 

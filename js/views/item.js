@@ -3,16 +3,16 @@
 import { h, append, icon, zh, formatDate, levelName } from '../ui/dom.js';
 import { loadPinyin } from '../content/pinyin-stage.js';
 import { parseId } from '../content/ids.js';
-import { progress } from '../store/progress.js';
+import { progress } from '../../core/store/progress.js';
 import { strokeDiagram } from '../ui/stroke.js';
-import { speak, canSpeak, initAudio } from '../ui/audio.js';
+import { speak, canSpeak, initAudio } from '../../core/ui/audio.js';
 import { zhRuby, vocabWord, sentence } from '../ui/zhtext.js';
 import { toneDiagram } from '../ui/tone.js';
 import { loadHsk, recordsFor, levelOfChar } from '../content/hsk.js';
 import { markKnown, unmarkKnown } from '../engine/known.js';
-import { toast } from '../ui/toast.js';
-import { t, tr, meaningOf, meaningsOf, isJa } from '../i18n/index.js';
-import { settings } from '../store/settings.js';
+import { toast } from '../../core/ui/toast.js';
+import { t, tr, meaningOf, meaningsOf, isJa } from '../../core/i18n.js';
+import { settings } from '../../core/store/settings.js';
 
 export const title = 'item';
 

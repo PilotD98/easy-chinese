@@ -1,7 +1,7 @@
 /* Curriculum loader. data/index.json lists levels and their files; each level
    is fetched only when first needed and then kept in memory. The service worker
    caches data files after first load, so lessons work offline afterwards. */
-import { meaningsOf } from '../i18n/index.js';
+import { meaningsOf } from '../../core/i18n.js';
 
 const DATA_BASE = 'data/';
 let manifestPromise = null;

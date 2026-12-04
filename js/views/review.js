@@ -3,17 +3,17 @@
    session runs focused practice on those items instead.
    Keyboard: 1–4 pick an option / grade, Enter continues, Space reveals (drawing). */
 import { h, append, icon, zh } from '../ui/dom.js';
-import { progress, STAGES } from '../store/progress.js';
-import { dueQueue, answer } from '../engine/scheduler.js';
-import { previewIntervals, Rating } from '../engine/fsrs.js';
+import { progress, STAGES } from '../../core/store/progress.js';
+import { dueQueue, answer } from '../../core/engine/scheduler.js';
+import { previewIntervals, Rating } from '../../core/engine/fsrs.js';
 import { loadPinyin } from '../content/pinyin-stage.js';
 import { loadAllHsk } from '../content/hsk.js';
 import { qCharMeaning, qCharPinyin, qCharFromMeaning, qCharDraw, qVocabMeaning, qVocabPinyin, qVocabRecall, qVocabListen, qGrammar } from '../ui/quiz-hsk.js';
 import { parseId } from '../content/ids.js';
 import { qListenPinyin, qToneListen, qPinyinTyped, qWordMeaning, qSoundListen, renderQuestion } from '../ui/quiz.js';
-import { canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
-import { days } from '../store/days.js';
-import { t, fmtDate } from '../i18n/index.js';
+import { canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
+import { days } from '../../core/store/days.js';
+import { t, fmtDate } from '../../core/i18n.js';
 
 export const title = 'nav_review';
 const SESSION_WINDOW_MS = 20 * 60_000;

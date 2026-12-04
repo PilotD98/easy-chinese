@@ -5,11 +5,11 @@ import { loadHsk } from '../content/hsk.js';
 import { buildMock, scoreMock, SUB_KEYS, hasWriting } from '../ui/exam-hsk.js';
 import { renderQuestion } from '../ui/quiz.js';
 import { markupText } from '../ui/zhtext.js';
-import { initAudio, stopSpeaking, canSpeak } from '../ui/audio.js';
-import { db } from '../store/db.js';
-import { days } from '../store/days.js';
+import { initAudio, stopSpeaking, canSpeak } from '../../core/ui/audio.js';
+import { db } from '../../core/store/db.js';
+import { days } from '../../core/store/days.js';
 import { isUnlocked } from '../content/pinyin-stage.js';
-import { t, fmtDate } from '../i18n/index.js';
+import { t, fmtDate } from '../../core/i18n.js';
 
 export const title = 'mock_exam';
 

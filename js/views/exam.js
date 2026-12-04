@@ -2,10 +2,10 @@
 import { h, append, icon } from '../ui/dom.js';
 import { loadPinyin, markExamPassed, examPassed, passedGroups } from '../content/pinyin-stage.js';
 import { pinyinQuiz, runQuiz } from '../ui/quiz.js';
-import { days } from '../store/days.js';
-import { initAudio } from '../ui/audio.js';
-import { toast } from '../ui/toast.js';
-import { t, tr } from '../i18n/index.js';
+import { days } from '../../core/store/days.js';
+import { initAudio } from '../../core/ui/audio.js';
+import { toast } from '../../core/ui/toast.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'exam';
 

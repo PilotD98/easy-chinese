@@ -6,9 +6,9 @@
      R  words in context, grammar choice, passages (and pinyin matching at HSK 1–2)
      W  sentence composition (order), write the character (draw)
    Everything here is an estimate. */
-import { canSpeak } from './audio.js';
+import { canSpeak } from '../../core/ui/audio.js';
 import { shuffle, pick } from './quiz.js';
-import { tr, meaningOf, t } from '../i18n/index.js';
+import { tr, meaningOf, t } from '../../core/i18n.js';
 
 /* ---- Listening ---- */
 function qListenWord(v, pool) {

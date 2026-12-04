@@ -1,8 +1,8 @@
 /* HSK level stage: the list of units (characters + vocabulary + grammar + reading), unlocked in order. */
 import { h, append, icon, levelName } from '../ui/dom.js';
 import { hskStatus } from '../content/hsk.js';
-import { progress } from '../store/progress.js';
-import { t, tr } from '../i18n/index.js';
+import { progress } from '../../core/store/progress.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'nav_learn';
 

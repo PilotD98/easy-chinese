@@ -4,8 +4,8 @@
    checked lightly instead of drilled. Marks can be undone per item (a record
    created only by the mark is deleted; a learned record just loses the flag)
    or all at once from Settings. */
-import { progress, newRecord } from '../store/progress.js';
-import { State } from './fsrs.js';
+import { progress, newRecord } from '../../core/store/progress.js';
+import { State } from '../../core/engine/fsrs.js';
 
 const DAY = 86_400_000;
 

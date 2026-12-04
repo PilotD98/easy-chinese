@@ -3,7 +3,7 @@
    gives a rough score: stroke count, plus how much of the stroke medians the
    ink covers. It is a practice aid, not handwriting recognition. */
 import { h, icon } from './dom.js';
-import { t } from '../i18n/index.js';
+import { t } from '../../core/i18n.js';
 import { toScreen } from './stroke.js';
 
 const BOX = 1024;

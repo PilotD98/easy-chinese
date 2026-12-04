@@ -5,7 +5,7 @@
    (marked or numbered); the recogniser's characters are turned into pinyin
    first by engine/reading.js. */
 import { syllables, numberedToMarked } from './pinyin.js';
-import { t } from '../i18n/index.js';
+import { t } from '../../core/i18n.js';
 
 /** Parse pinyin to comparable syllables; '[slot]' becomes a wildcard token. */
 export function toSyllables(pinyin) {

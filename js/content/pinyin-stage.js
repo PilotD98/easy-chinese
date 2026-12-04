@@ -2,11 +2,11 @@
    words, track which groups are passed, and keep the stage state (unlocks,
    orientation) in the meta store. */
 import { loadLevel } from './loader.js';
-import { progress } from '../store/progress.js';
-import { db } from '../store/db.js';
+import { progress } from '../../core/store/progress.js';
+import { db } from '../../core/store/db.js';
 import { HSK_ORDER } from './ids.js';
 import { syllables } from '../engine/pinyin.js';
-import { t, tr } from '../i18n/index.js';
+import { t, tr } from '../../core/i18n.js';
 
 let cache = null;
 

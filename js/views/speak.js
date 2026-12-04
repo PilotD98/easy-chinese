@@ -1,13 +1,13 @@
 /* Speak: hub with capability check and the practice modes.
    Routes: #/speak, #/speak/<setId> (session) */
 import { h, append, icon, zh } from '../ui/dom.js';
-import { supports, chineseVoices, osName, isIOS } from '../util/platform.js';
-import { settings } from '../store/settings.js';
-import { speak, initAudio, canSpeak } from '../ui/audio.js';
+import { supports, targetVoices, osName, isIOS } from '../../core/util/platform.js';
+import { settings } from '../../core/store/settings.js';
+import { speak, initAudio, canSpeak } from '../../core/ui/audio.js';
 import { speakingMenu, MODE_KEYS, MODE_ICONS, levelLabel } from '../content/speaking.js';
-import { recognitionSupported } from '../ui/recognizer.js';
-import { recordingSupported } from '../ui/recorder.js';
-import { t, tr } from '../i18n/index.js';
+import { recognitionSupported } from '../../core/ui/recognizer.js';
+import { recordingSupported } from '../../core/ui/recorder.js';
+import { t, tr } from '../../core/i18n.js';
 
 export const title = 'nav_speak';
 
@@ -16,7 +16,7 @@ export async function render(el, ctx) {
 
   const sup = supports();
   await initAudio();
-  const voices = chineseVoices();
+  const voices = targetVoices();
   const sr = recognitionSupported();
   const recOk = recordingSupported();
   const allGood = (voices.length > 0 || canSpeak()) && sr && recOk;

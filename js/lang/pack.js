@@ -21,7 +21,7 @@ function region(v) {
 export const pack = definePack({
   id: 'zh',
   appName: 'Easy Chinese',
-  appVersion: '1.2.1',
+  appVersion: '1.2.2',
 
   storage: {
     ns: 'ec',

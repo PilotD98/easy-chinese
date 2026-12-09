@@ -136,7 +136,7 @@ button.kw-l2.is-revealed .kw-tip, button.kw-l2:hover .kw-tip { opacity: 1; }
 .note-ja { margin-top: 4px; font-size: .85rem; color: var(--warn); }
 .ex-pinyin { font-family: var(--font-ui); color: var(--text-2); margin-top: var(--s-1); }
 .ex-subject { color: var(--accent); } .ex-verb { color: var(--err); } .ex-object { color: var(--ok); } .ex-particle { color: var(--warn); } .ex-measure { text-decoration: underline; text-underline-offset: 6px; }
-.ex-t1 { color: #b8432a; } .ex-t2 { color: #1f7a4d; } .ex-t3 { color: #3b5bdb; } .ex-t4 { color: #8a5a00; } .ex-t0 { color: var(--text-3); }
+.ex-t1 { color: var(--tone-1); } .ex-t2 { color: var(--tone-2); } .ex-t3 { color: var(--tone-3); } .ex-t4 { color: var(--tone-4); } .ex-t0 { color: var(--text-3); }
 .pill.ex-subject { background: var(--accent-soft); } .pill.ex-verb { background: var(--err-soft); } .pill.ex-object { background: var(--ok-soft); } .pill.ex-particle { background: var(--warn-soft); }
 .trad { font-size: .7em; color: var(--text-3); }
 .char-chip .small { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -11,21 +11,25 @@
   --accent-soft: #fbe6e0;
   --on-accent: #ffffff;
   --focus: #b8432a;
+  /* Tone colours (1 high, 2 rising, 3 dipping, 4 falling) for coloured pinyin examples. */
+  --tone-1: #b8432a; --tone-2: #1f7a4d; --tone-3: #3b5bdb; --tone-4: #8a5a00;
 }
 :root[data-theme="dark"] {
   --accent: #ff9a82;
   --accent-strong: #ffb3a0;
-  --accent-soft: #4a2420;
+  --accent-soft: #2c1f1c;
   --on-accent: #2a100c;
   --focus: #ffb3a0;
+  --tone-1: #ff9a82; --tone-2: #6fd39b; --tone-3: #9db0ff; --tone-4: #f2c15c;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     --accent: #ff9a82;
     --accent-strong: #ffb3a0;
-    --accent-soft: #4a2420;
+    --accent-soft: #2c1f1c;
     --on-accent: #2a100c;
     --focus: #ffb3a0;
+    --tone-1: #ff9a82; --tone-2: #6fd39b; --tone-3: #9db0ff; --tone-4: #f2c15c;
   }
 }
 
